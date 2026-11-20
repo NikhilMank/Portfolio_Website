@@ -11,7 +11,7 @@ I enjoy analyzing technical challenges and finding practical solutions. My backg
 ### Examples
 
 - Improved RAG chatbot relevance by **23% through A/B testing** and systematic experimentation.
-- Built anomaly detection systems capable of identifying unseen objects during drone flight tests.
+- Built anomaly detection systems capable of identifying unseen objects in real drone flight footage.
     - Had to overcome significant challenges: real-time processing constraints, hardware limitations, and no existing training data, validation data, no existing frameworks or libraries to evaluate the implementation.
 - Solved integration challenges when connecting AI models with APIs, databases, and cloud infrastructure.
 - Worked with cross-functional teams inorder to develop an anomaly detection system that can be integrated into the existing UAV pipeline.

@@ -21,6 +21,7 @@
 - Pandas
 - Matplotlib
 - Seaborn
+- statsmodels (Poisson GLM, price elasticity)
 - TensorBoard
 - Weights & Biases
 - MLflow
@@ -66,6 +67,7 @@
 - LangSmith
 - Amazon Bedrock Agentcore
 - Azure AI Foundry
+- Google Vertex AI (Gemini)
 - FastMCP
 - FastAPI
 - Streamlit
@@ -87,6 +89,7 @@
 
 - AWS
 - Azure
+- Google Cloud (Cloud Run, Vertex AI)
 
 ## DevOps / Infrastructure
 
@@ -94,7 +97,7 @@
 - Kubernetes
 - Terraform
 - CloudFormation
-- GitHub Actions
+- GitHub Actions (including keyless Workload Identity Federation)
 - GitLab
 - CI/CD Pipelines
 - Linux
@@ -115,10 +118,15 @@
 ## Frontend
 
 - React
+- Plotly
 - HTML
 - CSS
 - JavaScript
 - Streamlit
+
+## Mobile
+
+- Android (Kotlin, Jetpack Compose), in progress
 
 ## Professional Strengths
 

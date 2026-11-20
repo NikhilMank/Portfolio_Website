@@ -37,7 +37,7 @@ const projects = [
   },
   {
     title: 'Aerial Anomaly Detection System',
-    description: 'AI-based out-of-distribution detection system for aerial perception, validated during real drone flight tests at Fraunhofer IVI.',
+    description: 'AI-based out-of-distribution detection system for aerial perception, validated on real drone flight footage and outlier-exposed data at Fraunhofer IVI.',
     tags: ['PyTorch', 'OpenCV', 'Docker', 'Kubernetes', 'MLflow'],
     github: null,
   },
@@ -58,6 +58,37 @@ const projects = [
     status: 'In progress',
     description: 'Work-in-progress German-language inbound service-call voice agent, built fully local on a 4GB GPU. Planned pipeline: LiveKit (WebRTC) transport, Silero VAD, faster-whisper STT, Qwen2.5-3B via Ollama, and Piper TTS, with Prometheus and OpenTelemetry latency metrics. Hardware latency benchmark and the browser-to-agent audio echo path are done; speech recognition is next.',
     tags: ['Python', 'LiveKit', 'WebRTC', 'faster-whisper', 'Ollama', 'Piper TTS', 'Silero VAD', 'Docker'],
+    github: null,
+  },
+  {
+    title: 'Pricing Recommendation Assistant',
+    description: 'Estimates price sensitivity for 59 products across 3 markets with per-product Poisson models, recommends profit-maximising prices inside tested price ranges, and explains each one with LangGraph agents. Confidence tiers and guardrails are code rules, and an evaluation script gates the keyless CI/CD deploy to Google Cloud Run.',
+    tags: ['Python', 'statsmodels', 'FastAPI', 'LangGraph', 'Vertex AI Gemini', 'React', 'Plotly', 'Docker', 'Cloud Run', 'Terraform', 'GitHub Actions'],
+    github: null,
+  },
+  {
+    title: 'Resume Builder',
+    description: 'Free, local resume generator with real-text PDFs, English and German profiles, and tailored variants that can only reorder or reword existing facts. Available as an MCP server for AI assistants and as a local web app with live preview.',
+    tags: ['Python', 'FastMCP', 'FastAPI', 'Playwright', 'Jinja2', 'Pydantic'],
+    github: null,
+  },
+  {
+    title: 'JobTracker and Gmail MCP Servers',
+    description: 'MCP servers that let an AI assistant scrape job postings into a local SQLite tracker (with SSRF protection and robots.txt respected) and manage Gmail with dry-run-first bulk actions that can be undone from action logs.',
+    tags: ['Python', 'FastMCP', 'Crawl4AI', 'SQLite', 'Gmail API', 'OAuth'],
+    github: null,
+  },
+  {
+    title: 'Web Scraping MCP Server',
+    description: 'Local Firecrawl-style MCP server on Crawl4AI with scrape, map, crawl, screenshot and structured-extraction tools, lazy browser start-up, SSRF protection and persisted crawl jobs.',
+    tags: ['Python', 'FastMCP', 'Crawl4AI', 'aiosqlite'],
+    github: null,
+  },
+  {
+    title: 'AppBlocker',
+    status: 'In progress',
+    description: 'Personal Android app that shows a breathing pause before distracting apps open, in the style of OneSec. Built with an accessibility-service overlay; interception works on the emulator, and rules, schedules and limits are planned.',
+    tags: ['Kotlin', 'Jetpack Compose', 'Android Accessibility Service'],
     github: null,
   }
 ]

@@ -21,7 +21,7 @@ const experiences = [
     period: '11/2023 – 04/2025',
     points: [
       'Designed and deployed an AI-based anomaly/OOD detection system for aerial perception using normalizing flow networks for negative feature synthesis.',
-      'Validated the module in real-world drone flight tests and generated outlier-exposed data; successfully flagged unseen objects (e.g., dogs) absent in training datasets.',
+      'Validated the module on real drone flight footage and outlier-exposed data (not in live flight tests); successfully flagged unseen objects (e.g., dogs) absent in training datasets.',
       'Integrated uncertainty estimation into computer vision pipelines to improve model confidence and reliability.',
       'Built end-to-end ML pipelines covering data processing, training, evaluation, and deployment.',
       'Contributed ML modules used in internal project pitches and funding proposals for UAM research.',

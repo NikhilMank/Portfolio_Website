@@ -378,18 +378,18 @@ Traditional supervised models may fail when encountering unknown objects or rare
 
 ### Solution
 
-Built an anomaly detection pipeline capable of flagging unfamiliar observations during live aerial perception tasks.
+Built an anomaly detection pipeline capable of flagging unfamiliar observations in aerial perception data.
 
-### Real-World Validation
+### Validation
 
-The system was tested in drone flight scenarios and successfully identified unseen objects such as animals, food that were not included in training datasets.
+The module was validated on real drone flight footage and on outlier-exposed data (not in live flight tests), where it successfully identified unseen objects such as animals and food that were not included in the training datasets.
 
 ### Additional Enhancements
 
 - Integrated uncertainty estimation
 - Improved model confidence awareness
 - Increased reliability for decision support
-- Real-world deployment mindset
+- Reliability-focused design
 
 ### Skills Demonstrated
 
@@ -397,7 +397,7 @@ The system was tested in drone flight scenarios and successfully identified unse
 - Translating research to application
 - Computer vision
 - Out-of-distribution detection
-- Real-world model testing
+- Validation on real drone footage
 - Safety-aware AI systems
 - Applied ML engineering
 
@@ -592,3 +592,206 @@ A German-language inbound service-call voice agent that runs fully locally. The 
 - Local LLM and speech model deployment
 - Latency benchmarking and budgeting
 - Hardware-constrained inference optimization
+
+---
+
+## Pricing Recommendation Assistant with Multi-Agent Explanations
+
+Built an end-to-end pricing assistant for a lighting retailer as an AI Engineer coding challenge. It takes two years of daily sales data, estimates how price-sensitive each product is, recommends profit-maximising prices, and explains every recommendation with a small team of AI agents that are checked by an evaluation script.
+
+### Data and Problem
+
+- About 131,000 daily rows: 60 products, 3 markets (DE, FR, CH), 731 days; 59 live products and 177 product-markets get recommendations
+- 36% of days have zero sales, so a count model is needed instead of a log-regression
+- Prices change often, so the model has to separate real price tests from short promotions
+
+### Demand Model and Optimizer
+
+- One Poisson GLM per product with robust standard errors; the coefficient on log price is the price elasticity
+- Controls: Black Friday, weekday, month, year, market and ad spend (used as a control only, never presented as ROI)
+- Confidence tier (high, medium, low) is decided by code from the upper end of the 95% interval, and the final tier is the weakest of three model variants. Result: 34 high, 20 medium, 5 low
+- The optimizer searches a 41-price grid, but only inside a safe range: prices that were actually held for at least 14 days, within 20% of the usual price, and above cost. High tier moves fully, medium tier moves halfway (maximum 5%), low tier holds the price
+- A promotion check refits each product without promotion days to see whether the result still holds
+
+### Multi-Agent Workflow
+
+- LangGraph workflow with an Analyst, a Strategist and a Risk Reviewer. The reviewer can send the work back to the analyst or the strategist
+- The AI never calculates: it only explains finished numbers. Bounds, tier rules, the number of review rounds and the time limit are plain Python rules outside the model
+- Model provider is chosen by an environment variable: Google Vertex AI (Gemini) with a fallback chain that skips busy or slow models, Amazon Bedrock (optional), or an offline fake model for free tests
+
+### Evaluation and Deployment
+
+- An evaluation script checks that every number the agents cite exists in the data, that final prices stay above cost and inside the allowed range, that low-tier products never change, and that a rejected proposal falls back to the usual price. It also tests the hard rules with deliberately bad inputs
+- One Docker image serves the FastAPI backend and the built React frontend on Google Cloud Run
+- Infrastructure defined with Terraform; GitHub Actions runs the evaluations first, then builds and deploys, signing in to Google without stored keys (Workload Identity Federation)
+- React and Plotly frontend: sortable overview table with confidence badges, product pages with price and profit curves, agent explanations, and a custom recalculation page
+
+### Honest Limitations
+
+Elasticities are approximate, promotions can overstate the response to a permanent price change, and recommendations are deliberately small because they stay inside tested prices. An A/B test is the right way to go further.
+
+### Technologies
+
+- Python
+- pandas, statsmodels
+- FastAPI
+- LangGraph, LangChain
+- Google Vertex AI (Gemini), Amazon Bedrock
+- React, Vite, Plotly
+- Docker, Google Cloud Run
+- Terraform, GitHub Actions
+
+### Skills Demonstrated
+
+- Applied statistics and demand modelling
+- Pricing optimization
+- Multi-agent system design with code-enforced guardrails
+- LLM evaluation and grounding checks
+- Cloud deployment and keyless CI/CD on Google Cloud
+- Explaining model decisions to non-technical users
+
+---
+
+## Resume Builder: Local Resume Generator with MCP Server
+
+Built a free, local-only resume generator that produces clean, ATS-friendly PDFs with a real selectable text layer. It has two front doors on one shared core: an MCP server so AI assistants can build and tailor resumes, and a local web app with a form editor and live preview.
+
+### Features
+
+- HTML and CSS templates rendered to PDF with headless Chromium (Playwright); a new template is just a new folder
+- English resume and German Lebenslauf from separate profile files
+- Job-tailored variants that can only hide, reorder or reword existing items, so a tailored resume never contains invented facts
+- MCP tools to list templates, load and save profiles and variants, render a PDF, and return page previews as images so the assistant can check the layout
+- Personal data stays local and out of git; only a sample profile with fake data is shared
+
+### Architecture & Engineering Details
+
+- Pydantic schema with stable ids on every skill, entry and certification; variants refer to items by id and are validated against the profile
+- Jinja2 templates; text is escaped and only bold tags are allowed, so profile content cannot inject markup
+- Local fonts are loaded through file URIs because in-memory page content cannot load them
+- Playwright is imported lazily, so the MCP server starts in about a second
+- Strict profile and variant name validation to prevent path escapes
+- Tests check page count, text extractability and the store and web endpoints
+
+### Technologies
+
+- Python
+- FastMCP
+- FastAPI
+- Playwright (Chromium)
+- Jinja2
+- Pydantic
+- pypdfium2, Pillow
+
+### Skills Demonstrated
+
+- MCP server design
+- Schema-driven data modelling
+- Document generation
+- Privacy-conscious design
+- Template systems
+- Python testing
+
+---
+
+## Job Search Automation: JobTracker and Gmail MCP Servers
+
+Built two MCP servers that let an AI assistant track job applications and manage email, plus reusable assistant skills that connect them.
+
+### JobTracker MCP Server
+
+- Scrapes a job-posting URL with Crawl4AI and stores title, company, location, salary and description in a local SQLite database
+- Extraction merges CSS selectors, JSON-LD, meta tags and cleaned page text, with a second render pass for JavaScript-heavy pages
+- Safety: blocks non-http URLs, localhost and private IP ranges (SSRF guard), respects robots.txt, and does not work around sites that refuse automated access
+- Duplicate protection with the ability to record a re-application; application statuses from new to offer or rejected
+- Every scraper failure is logged so the scraper can be improved, and the database is backed up before each batch of writes
+- Heavy libraries are imported lazily so the server starts quickly
+
+### Gmail MCP Server
+
+- Search, read, label, move, draft, send and trash emails through the Gmail API with a one-time OAuth login that works on WSL2
+- Label names are resolved to IDs, and tool calls never open a browser flow
+- Bulk actions default to a dry run and are written to action logs, so any run can be undone with a script
+
+### Technologies
+
+- Python
+- FastMCP
+- Crawl4AI, Playwright
+- SQLite
+- Gmail API, OAuth
+
+### Skills Demonstrated
+
+- MCP server development
+- Web scraping with safety controls
+- Reversible automation and audit logging
+- API integration and OAuth
+- Agent skills and workflow design
+
+---
+
+## Web Scraping MCP Server
+
+Built a local, Firecrawl-style web scraping MCP server on Crawl4AI, so AI assistants can read the web without a paid scraping service.
+
+### Features
+
+- Tools for scraping a single URL (markdown, text, HTML or JSON), mapping a site, crawling with persisted job status, extracting links, taking screenshots, CSS-schema extraction and batch scraping
+- Automatic render pass for pages that return an empty JavaScript shell, with JSON-LD text as a last fallback
+- Bounded output sizes to protect the assistant's context window
+
+### Architecture & Engineering Details
+
+- Lazy, lock-protected initialization of one shared browser on first use, with no lifespan hook, so the server starts and lists its tools immediately
+- SSRF protection: only http and https, localhost blocked, and DNS results checked against private, loopback and link-local ranges
+- Crawl jobs stored in SQLite with aiosqlite so they can be checked across sessions
+- Pure text helpers kept separate from the browser code and covered by fixture-based tests on real pages
+
+### Technologies
+
+- Python
+- FastMCP
+- Crawl4AI
+- aiosqlite
+
+### Skills Demonstrated
+
+- MCP server development
+- Web scraping and content extraction
+- Security-aware tool design
+- Async Python
+
+---
+
+## AppBlocker: Android App That Adds a Pause Before Distracting Apps (Work in Progress)
+
+**Status: in progress.** A personal Android app, not yet published. The first two milestones are built; the rest is planned.
+
+### Overview
+
+An app in the style of OneSec: when I open a distracting app, a breathing animation appears first and asks whether I still want to open it.
+
+### Progress
+
+- Milestone 1, scaffold: done. Kotlin and Jetpack Compose app that lists installed apps with a switch for each
+- Milestone 2, interception: done and tested on an emulator. An accessibility service detects when a chosen app opens, sends the user home and shows a breathing screen as an overlay window, then opens the app only if the user confirms
+- A grace-pass setting and a settings screen are written but not yet tested
+- Planned: saved rules, hard blocking, schedules, daily limits and focus sessions
+
+### Engineering Notes
+
+- Android cannot veto an app launch beforehand, so the first version showed a flash of the target app. Replacing the activity with an accessibility overlay and going to the home screen first fixed it
+- Hosting Compose inside a service needed custom lifecycle owners for the overlay window
+
+### Technologies
+
+- Kotlin
+- Jetpack Compose
+- Android Accessibility Service
+
+### Skills Demonstrated
+
+- Android development
+- Debugging platform limitations
+- Iterative development with a documented decision log

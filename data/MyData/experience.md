@@ -221,7 +221,7 @@ Worked on applied AI systems for aerial perception and real-world deployment sce
 
 - Designed and deployed an AI-based Anomaly/Out-of-Distribution detection system for aerial perception.
 - Enabled reliable decision-making in real-world environments.
-- Validated the system during drone flight tests, and generated anomalous data (using OpenCV).
+- Validated the system on real drone flight footage and on outlier-exposed data (not in live flight tests), and generated anomalous data (using OpenCV).
 - Successfully detected unseen objects such as animals, food that were absent in training data.
 - Integrated uncertainty estimation into the computer vision pipelines.
 - Improved robustness, reliability, and model confidence.

@@ -163,7 +163,7 @@ Create a `.env` file based on `.env.example`:
 S3_BUCKET=your-s3-bucket-name
 S3_INDEX_KEY=faiss/index
 EMBEDDING_MODEL_ID=amazon.titan-embed-text-v2:0
-LLM_MODEL_ID=anthropic.claude-3-haiku-20240307-v1:0
+LLM_MODEL_ID=eu.anthropic.claude-haiku-5-5
 BEDROCK_REGION=us-east-1
 PORTFOLIO_OWNER=owner-name
 

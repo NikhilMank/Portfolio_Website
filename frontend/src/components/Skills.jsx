@@ -5,7 +5,7 @@ const skillGroups = [
   },
   {
     category: 'ML / DL Frameworks',
-    skills: ['PyTorch', 'TensorFlow', 'HuggingFace', 'Scikit-learn', 'OpenCV', 'NumPy', 'Pandas', 'Matplotlib', 'Seaborn', 'TensorBoard', 'Weights & Biases', 'MLflow'],
+    skills: ['PyTorch', 'TensorFlow', 'HuggingFace', 'Scikit-learn', 'OpenCV', 'NumPy', 'Pandas', 'Matplotlib', 'Seaborn', 'statsmodels', 'TensorBoard', 'Weights & Biases', 'MLflow'],
   },
   {
     category: 'Computer Vision',
@@ -17,7 +17,7 @@ const skillGroups = [
   },
   {
     category: 'RAG & Agentic AI',
-    skills: ['LangChain', 'LangGraph', 'LangSmith', 'Amazon Bedrock Agentcore', 'Azure AI Foundry', 'FastMCP', 'FastAPI', 'Streamlit', 'RAGAS', 'Tavily API', 'DuckDuckGo API', 'Parallelism', 'ReAct agents'],
+    skills: ['LangChain', 'LangGraph', 'LangSmith', 'Amazon Bedrock Agentcore', 'Azure AI Foundry', 'Vertex AI (Gemini)', 'FastMCP', 'FastAPI', 'Streamlit', 'RAGAS', 'Tavily API', 'DuckDuckGo API', 'Parallelism', 'ReAct agents'],
   },
   {
     category: 'Databases & Retrieval',
@@ -25,7 +25,7 @@ const skillGroups = [
   },
   {
     category: 'Cloud & Deployment',
-    skills: ['AWS', 'Azure', 'Docker', 'Kubernetes', 'Terraform (IaC)', 'CloudFormation (IaC)', 'GitHub Actions', 'GitLab', 'CI/CD Pipelines', 'Linux'],
+    skills: ['AWS', 'Azure', 'Google Cloud (Cloud Run)', 'Docker', 'Kubernetes', 'Terraform (IaC)', 'CloudFormation (IaC)', 'GitHub Actions', 'GitLab', 'CI/CD Pipelines', 'Linux'],
   },
   {
     category: 'Backend Engineering',
@@ -37,7 +37,7 @@ const skillGroups = [
   },
   {
     category: 'Frontend',
-    skills: ['React', 'JavaScript', 'HTML', 'CSS', 'Streamlit'],
+    skills: ['React', 'Plotly', 'JavaScript', 'HTML', 'CSS', 'Streamlit'],
   },
 ]
 
