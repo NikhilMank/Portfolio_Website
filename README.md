@@ -35,7 +35,7 @@ This project showcases a full-stack portfolio application combining a responsive
 ### Backend
 - **Python 3**: Serverless runtime
 - **AWS Lambda**: Serverless compute platform
-- **Amazon Bedrock**: Managed AI models (Claude 3 Haiku, Titan Embeddings)
+- **Amazon Bedrock**: Managed AI models (Claude Haiku 5.5, Titan Embeddings)
 - **LangChain**: RAG orchestration framework
 - **FAISS**: Vector similarity search
 - **AWS S3**: Index storage
@@ -62,7 +62,7 @@ This project showcases a full-stack portfolio application combining a responsive
    - Question analyzed to identify relevant content types (keyword matching)
    - Relevant chunks retrieved via similarity search with content-type filtering
    - Top-K relevant chunks retrieved (configurable, default: 5)
-   - Context + question fed to Claude 3 Haiku for generation
+   - Context + question fed to Claude Haiku 5.5 for generation
    - Personalized response returned
 
 ## RAG Implementation Details
@@ -163,7 +163,7 @@ Create a `.env` file based on `.env.example`:
 S3_BUCKET=your-s3-bucket-name
 S3_INDEX_KEY=faiss/index
 EMBEDDING_MODEL_ID=amazon.titan-embed-text-v2:0
-LLM_MODEL_ID=eu.anthropic.claude-haiku-4-5-20251001-v1:0
+LLM_MODEL_ID=eu.anthropic.claude-haiku-5-5
 BEDROCK_REGION=us-east-1
 PORTFOLIO_OWNER=owner-name
 

@@ -522,11 +522,11 @@ A deployed, AI-powered travel agent that plans complete trips through natural co
 - **Backend** – FastAPI with Mangum running on AWS Lambda behind API Gateway
 - **Frontend** – React single-page app hosted on S3 behind CloudFront
 - **State** – DynamoDB tables for chats, messages, users and LangGraph checkpoints
-- **LLM** – Claude Haiku 4.5 via Amazon Bedrock
+- **LLM** – Claude Haiku 5.5 via Amazon Bedrock
 
 ### Technologies
 - **Python**, **LangGraph**, **LangChain**
-- **Claude Haiku 4.5** via **Amazon Bedrock**
+- **Claude Haiku 5.5** via **Amazon Bedrock**
 - **FastAPI**, **Mangum**, **AWS Lambda**, **API Gateway**
 - **DynamoDB**
 - **React**, **Vite**, **S3**, **CloudFront**
